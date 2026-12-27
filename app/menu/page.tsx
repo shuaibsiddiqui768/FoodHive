@@ -3,6 +3,8 @@ import Footer from '@/components/Footer';
 import MenuPageClient from '@/components/MenuPageClient';
 import { getServerFoodItems } from '@/lib/server-data';
 
+export const revalidate = 30;
+
 export default async function MenuPage() {
   const foodItems = await getServerFoodItems();
 

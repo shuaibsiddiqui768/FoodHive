@@ -4,7 +4,7 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   images: { unoptimized: true },
-  swcMinify: true,
+  swcMinify: false,
   compress: true,
   compiler: {
     removeConsole: false,

@@ -5,6 +5,8 @@ import HomePageClient from '@/components/HomePageClient';
 import { FoodItem } from '@/lib/data';
 import { getServerFoodItems, getServerCategories, getServerBanners } from '@/lib/server-data';
 
+export const revalidate = 30;
+
 export const metadata: Metadata = {
   title: "Order Delicious Food Online | FoodHive",
   description: 'Order your favorite meals from FoodHive. Fresh, delicious food delivered hot to your door. Browse pizza, burgers, pasta, salads, and more.',
