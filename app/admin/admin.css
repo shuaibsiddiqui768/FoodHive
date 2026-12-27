@@ -1,0 +1,340 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.admin-container {
+  @apply flex flex-col md:flex-row h-screen bg-gray-50;
+}
+
+.admin-sidebar {
+  @apply fixed md:static w-64 bg-white border-r-2 border-gray-200 h-full z-50 transition-all duration-300 ease-in-out shadow-lg;
+}
+
+.admin-sidebar-open {
+  @apply left-0;
+}
+
+.admin-sidebar-closed {
+  @apply -left-full md:left-0;
+}
+
+.admin-main {
+  @apply flex-1 flex flex-col overflow-hidden;
+}
+
+.admin-header {
+  @apply sticky top-0 z-10 border-b-2 border-gray-200 bg-white shadow-sm;
+}
+
+.admin-content {
+  @apply flex-1 overflow-y-auto p-3 sm:p-4 md:p-6 bg-gray-50;
+}
+
+/* Mobile overlay */
+.admin-overlay {
+  @apply fixed inset-0 bg-black/50 z-40 md:hidden backdrop-blur-sm;
+}
+
+/* Mobile menu button */
+.admin-menu-button {
+  @apply fixed top-4 left-4 z-50 md:hidden bg-white border-2 border-gray-200 shadow-md hover:bg-gray-50 rounded-xl;
+}
+
+/* Responsive tables */
+.admin-table {
+  @apply w-full overflow-x-auto rounded-xl border-2 border-gray-200;
+}
+
+.admin-table-row {
+  @apply flex flex-col sm:flex-row items-start gap-3 sm:gap-4 p-3 sm:p-4 border-2 border-gray-200 rounded-xl hover:border-gray-300 transition-all;
+}
+
+.admin-card {
+  @apply p-4 sm:p-6 shadow-lg rounded-2xl border-2 border-gray-200 bg-white;
+}
+
+/* Responsive text */
+.admin-title {
+  @apply text-base sm:text-lg font-bold text-gray-900;
+}
+
+.admin-text {
+  @apply text-xs sm:text-sm text-gray-700;
+}
+
+/* Responsive form elements */
+.admin-input {
+  @apply w-full px-3 sm:px-4 py-2 sm:py-2.5 text-sm border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:border-gray-400 transition-all;
+}
+
+.admin-input:focus {
+  @apply ring-gray-300;
+}
+
+.admin-button {
+  @apply h-10 sm:h-11 text-sm font-semibold rounded-xl transition-all;
+}
+
+/* Primary button with Poppy's color */
+.admin-button-primary {
+  @apply admin-button text-white shadow-md hover:shadow-lg;
+  background-color: #7d853a;
+}
+
+.admin-button-primary:hover {
+  background-color: #6b7230;
+}
+
+.admin-button-primary:focus {
+  @apply ring-2 ring-offset-2;
+  ring-color: #7d853a;
+}
+
+/* Secondary button */
+.admin-button-secondary {
+  @apply admin-button border-2 border-gray-200 hover:bg-gray-100 text-gray-700;
+}
+
+/* Responsive grid layouts */
+.admin-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4;
+}
+
+/* Responsive padding and margins */
+.admin-p {
+  @apply p-3 sm:p-4 md:p-6;
+}
+
+.admin-m {
+  @apply m-3 sm:m-4 md:m-6;
+}
+
+.admin-py {
+  @apply py-3 sm:py-4 md:py-6;
+}
+
+.admin-px {
+  @apply px-3 sm:px-4 md:px-6;
+}
+
+/* Responsive spacing */
+.admin-space-y {
+  @apply space-y-3 sm:space-y-4;
+}
+
+.admin-space-x {
+  @apply space-x-3 sm:space-x-4;
+}
+
+/* Responsive gap */
+.admin-gap {
+  @apply gap-2 sm:gap-3 md:gap-4;
+}
+
+/* Badge with Poppy's color */
+.admin-badge {
+  @apply inline-flex items-center justify-center px-2 py-1 text-xs font-bold rounded-full text-white shadow-sm;
+  background-color: #7d853a;
+}
+
+/* Status badges */
+.admin-badge-success {
+  @apply inline-flex items-center justify-center px-2 py-1 text-xs font-bold rounded-full text-white bg-green-500 shadow-sm;
+}
+
+.admin-badge-warning {
+  @apply inline-flex items-center justify-center px-2 py-1 text-xs font-bold rounded-full text-white bg-yellow-500 shadow-sm;
+}
+
+.admin-badge-error {
+  @apply inline-flex items-center justify-center px-2 py-1 text-xs font-bold rounded-full text-white bg-red-600 shadow-sm;
+}
+
+/* Links with Poppy's color */
+.admin-link {
+  @apply font-semibold transition-colors hover:underline;
+  color: #7d853a;
+}
+
+.admin-link:hover {
+  color: #6b7230;
+}
+
+/* Divider */
+.admin-divider {
+  @apply border-t-2 border-gray-200 my-4 sm:my-6;
+}
+
+/* Loading spinner with Poppy's color */
+.admin-spinner {
+  @apply animate-spin rounded-full h-8 w-8 border-4 border-gray-200;
+  border-top-color: #7d853a;
+}
+
+/* Alert/Notice boxes */
+.admin-alert {
+  @apply p-4 rounded-xl border-2 font-medium;
+}
+
+.admin-alert-info {
+  @apply admin-alert bg-blue-50 border-blue-200 text-blue-700;
+}
+
+.admin-alert-success {
+  @apply admin-alert bg-green-50 border-green-200 text-green-700;
+}
+
+.admin-alert-warning {
+  @apply admin-alert bg-yellow-50 border-yellow-200 text-yellow-700;
+}
+
+.admin-alert-error {
+  @apply admin-alert bg-[#f4f5e7] border-red-200 text-red-700;
+}
+
+/* Login page specific styles */
+.min-h-screen.bg-gray-50 {
+  @apply bg-gradient-to-br from-gray-50 via-white to-gray-50;
+}
+
+.min-h-screen.bg-gray-50 > .flex.items-center.justify-center {
+  @apply py-20 px-6;
+}
+
+.min-h-screen.bg-gray-50 > .flex.items-center.justify-center > .w-full.max-w-md {
+  @apply bg-white border-2 border-gray-200 shadow-2xl rounded-3xl p-8 sm:p-10 space-y-8;
+}
+
+.min-h-screen.bg-gray-50 > .flex.items-center.justify-center > .w-full.max-w-md h1 {
+  @apply text-3xl sm:text-4xl font-bold text-gray-900;
+}
+
+.min-h-screen.bg-gray-50 > .flex.items-center.justify-center > .w-full.max-w-md p {
+  @apply text-gray-600 font-medium;
+}
+
+.min-h-screen.bg-gray-50 > .flex.items-center.justify-center > .w-full.max-w-md form {
+  @apply space-y-6;
+}
+
+.min-h-screen.bg-gray-50 > .flex.items-center.justify-center > .w-full.max-w-md form input {
+  @apply border-2 border-gray-200 focus:border-gray-400 focus:ring-2 focus:ring-gray-300 rounded-xl;
+}
+
+.min-h-screen.bg-gray-50 > .flex.items-center.justify-center > .w-full.max-w-md form button[type='submit'] {
+  @apply text-white font-bold shadow-lg hover:shadow-xl focus:ring-2 focus:ring-offset-2 rounded-xl;
+  background-color: #7d853a;
+}
+
+.min-h-screen.bg-gray-50 > .flex.items-center.justify-center > .w-full.max-w-md form button[type='submit']:hover {
+  background-color: #6b7230;
+}
+
+.min-h-screen.bg-gray-50 > .flex.items-center.justify-center > .w-full.max-w-md form button[type='submit']:focus {
+  ring-color: #7d853a;
+}
+
+/* Scrollbar styling */
+.admin-content::-webkit-scrollbar {
+  @apply w-2;
+}
+
+.admin-content::-webkit-scrollbar-track {
+  @apply bg-gray-100 rounded-full;
+}
+
+.admin-content::-webkit-scrollbar-thumb {
+  @apply rounded-full;
+  background-color: #7d853a;
+}
+
+.admin-content::-webkit-scrollbar-thumb:hover {
+  background-color: #6b7230;
+}
+
+/* Table header */
+.admin-table-header {
+  @apply bg-gray-50 font-bold text-gray-900 text-sm border-b-2 border-gray-200;
+}
+
+/* Table cell */
+.admin-table-cell {
+  @apply px-4 py-3 text-sm text-gray-700 border-b border-gray-200;
+}
+
+/* Hover effects for interactive elements */
+.admin-hover-card {
+  @apply transition-all duration-200 hover:shadow-xl hover:scale-[1.02];
+}
+
+/* Stats card */
+.admin-stats-card {
+  @apply admin-card flex flex-col gap-2;
+}
+
+.admin-stats-value {
+  @apply text-2xl sm:text-3xl font-bold;
+  color: #7d853a;
+}
+
+.admin-stats-label {
+  @apply text-sm text-gray-600 font-medium;
+}
+
+/* Icon with Poppy's color */
+.admin-icon-primary {
+  color: #7d853a;
+}
+
+/* Dropdown menu */
+.admin-dropdown {
+  @apply bg-white border-2 border-gray-200 rounded-xl shadow-xl;
+}
+
+.admin-dropdown-item {
+  @apply px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 cursor-pointer transition-colors;
+}
+
+.admin-dropdown-item:first-child {
+  @apply rounded-t-xl;
+}
+
+.admin-dropdown-item:last-child {
+  @apply rounded-b-xl;
+}
+
+/* Toggle switch with Poppy's color */
+.admin-toggle-checked {
+  background-color: #7d853a;
+}
+
+/* Checkbox with Poppy's color */
+.admin-checkbox:checked {
+  background-color: #7d853a;
+  border-color: #7d853a;
+}
+
+/* Radio button with Poppy's color */
+.admin-radio:checked {
+  background-color: #7d853a;
+  border-color: #7d853a;
+}
+
+/* Progress bar with Poppy's color */
+.admin-progress-bar {
+  @apply h-2 bg-gray-200 rounded-full overflow-hidden;
+}
+
+.admin-progress-fill {
+  @apply h-full rounded-full transition-all duration-300;
+  background-color: #7d853a;
+}
+
+/* Modal overlay */
+.admin-modal-overlay {
+  @apply fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center;
+}
+
+.admin-modal-content {
+  @apply bg-white rounded-2xl border-2 border-gray-200 shadow-2xl max-w-lg w-full mx-4 p-6;
+}
