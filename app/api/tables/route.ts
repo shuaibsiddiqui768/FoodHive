@@ -4,6 +4,26 @@ import connectDB from '@/lib/mongodb';
 import Table from '@/models/Table';
 import User from '@/models/User';
 
+const QR_OPTIONS = {
+  width: 256,
+  margin: 2,
+  color: {
+    dark: '#000000',
+    light: '#FFFFFF',
+  },
+};
+
+function buildTableQrUrl(tableNumber: number, request: NextRequest): string {
+  const rawBaseUrl =
+    process.env.NEXT_PUBLIC_QR_GENERATION_URL?.trim() || request.nextUrl.origin;
+  const baseUrl = rawBaseUrl.replace(/\/+$/, '');
+  return `${baseUrl}/order?table=${tableNumber}`;
+}
+
+async function generateQrDataUrl(qrUrl: string): Promise<string> {
+  return QRCode.toDataURL(qrUrl, QR_OPTIONS);
+}
+
 export async function POST(request: NextRequest) {
   try {
     await connectDB();
@@ -33,7 +53,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const qrUrl = `${process.env.NEXT_PUBLIC_QR_GENERATION_URL}/order?table=${tableNumber}`;
+    const qrUrl = buildTableQrUrl(tableNumber, request);
 
     // Create table first without QR code
     const table = await Table.create({
@@ -46,14 +66,7 @@ export async function POST(request: NextRequest) {
 
     // Generate QR code as base64 data URL
     try {
-      const qrCodeData = await QRCode.toDataURL(qrUrl, {
-        width: 256,
-        margin: 2,
-        color: {
-          dark: '#000000',
-          light: '#FFFFFF'
-        }
-      });
+      const qrCodeData = await generateQrDataUrl(qrUrl);
 
       // Update table with QR code data
       table.qrCodeData = qrCodeData;
@@ -99,6 +112,23 @@ export async function GET(request: NextRequest) {
       .populate('assignedUser', 'name phone email')
       .populate('currentOrder')
       .populate('orderHistory');
+
+    await Promise.all(
+      tables.map(async (table) => {
+        if (!table.tableNumber) return;
+        const expectedUrl = buildTableQrUrl(table.tableNumber, request);
+        if (table.qrCodeUrl !== expectedUrl || !table.qrCodeData) {
+          try {
+            const qrCodeData = await generateQrDataUrl(expectedUrl);
+            table.qrCodeUrl = expectedUrl;
+            table.qrCodeData = qrCodeData;
+            await table.save();
+          } catch (qrError) {
+            console.error(`Failed to sync QR code for table ${table.tableNumber}:`, qrError);
+          }
+        }
+      })
+    );
 
     return NextResponse.json({
       success: true,
@@ -165,17 +195,10 @@ export async function PUT(request: NextRequest) {
 
     // Regenerate QR code if requested
     if (regenerateQR) {
-      const qrUrl = `${process.env.NEXT_PUBLIC_QR_GENERATION_URL}/order?table=${table.tableNumber}`;
+      const qrUrl = buildTableQrUrl(table.tableNumber, request);
 
       try {
-        const qrCodeData = await QRCode.toDataURL(qrUrl, {
-          width: 256,
-          margin: 2,
-          color: {
-            dark: '#000000',
-            light: '#FFFFFF'
-          }
-        });
+        const qrCodeData = await generateQrDataUrl(qrUrl);
 
         // Update table with new QR code
         table.qrCodeUrl = qrUrl;
